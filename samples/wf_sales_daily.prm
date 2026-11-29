@@ -1,0 +1,17 @@
+#  Synthetic parameter file for wf_sales_daily
+[Global]
+$$ENV=DEV
+$$LAST_EXTRACT_DT=01/01/2026 00:00:00
+
+[SALES_DW.WF:wf_sales_daily]
+$$WF_RUN_DT=11/29/2026 00:00:00
+$DBConnection_Src=ORA_SRC_DEV
+$DBConnection_Tgt=ORA_DWH_DEV
+$PMSessionLogFile=$PMRootDir/SessLogs/wf_sales_daily.log
+
+[SALES_DW.WF:wf_sales_daily.ST:s_m_stage_orders]
+$$LAST_EXTRACT_DT=11/28/2026 00:00:00
+$InputFile_Regions=$PMRootDir/SrcFiles/regions.csv
+
+[SALES_DW.WF:wf_sales_daily.ST:s_m_load_sales_fact]
+$DBConnection_Tgt=ORA_DWH_DEV_BATCH

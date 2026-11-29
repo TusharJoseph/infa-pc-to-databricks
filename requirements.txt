@@ -1,0 +1,5 @@
+# Local tooling (parsers run on the standard library; these are for YAML output and tests)
+pyyaml>=6
+pytest>=7
+pyspark==3.5.*
+oracledb>=2.0

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infa2dbx"
+version = "0.1.0"
+description = "Runtime helpers for PySpark notebooks migrated from Informatica PowerCenter"
+requires-python = ">=3.10"
+dependencies = []  # pyspark is provided by the Databricks runtime
+
+[project.optional-dependencies]
+oracle = ["oracledb>=2.0"]
+dev = ["pyspark==3.5.*", "pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

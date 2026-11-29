@@ -1,0 +1,56 @@
+# Databricks Asset Bundle for migrated PowerCenter workflows.
+# Copy to the repo root as databricks.yml (or keep under bundle/ and run CLI from there).
+bundle:
+  name: infa-pc-migration
+
+include:
+  - resources/*.yml
+
+artifacts:
+  infa2dbx:
+    type: whl
+    path: ../../framework
+    build: python -m build --wheel
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for stg/int/gold/ctl
+  oracle_src_scope:
+    description: Secret scope with Oracle source credentials (url, user, password[, dsn])
+  oracle_tgt_scope:
+    description: Secret scope with Oracle reporting/write-back credentials
+  oracle_publish_schema:
+    description: Oracle schema to publish gold into (shadow schema during parallel run, live after cut-over)
+  ojdbc_jar:
+    default: /Volumes/${var.catalog}/landing/jars/ojdbc11.jar
+  spark_version:
+    default: 15.4.x-scala2.12
+  node_type_id:
+    default: Standard_D8ds_v5
+  num_workers:
+    default: 4
+  publish_enabled:
+    default: "true"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: dw_dev
+      oracle_src_scope: oracle-src-dev
+      oracle_tgt_scope: oracle-dwh-dev
+      oracle_publish_schema: DWH_DBX
+  test:
+    variables:
+      catalog: dw_test
+      oracle_src_scope: oracle-src-test
+      oracle_tgt_scope: oracle-dwh-test
+      oracle_publish_schema: DWH_DBX
+  prod:
+    mode: production
+    variables:
+      catalog: dw_prod
+      oracle_src_scope: oracle-src-prod
+      oracle_tgt_scope: oracle-dwh-prod
+      oracle_publish_schema: DWH

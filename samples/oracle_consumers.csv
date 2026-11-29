@@ -1,0 +1,3 @@
+oracle_table,consumer,evidence
+DWH.F_SALES,V_SALES_DASHBOARD,dependency
+DWH.F_SALES,REPORT_USER,awr
